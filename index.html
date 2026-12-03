@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MS Dessert — Бенто-торты и десерты в Шымкенте (Beta)</title>
-  <meta name="description" content="Авторские бенто-торты, капкейки и десерты в Шымкенте. мкр. Спортивный, 24. Заказ онлайн." />
+  <title>MS Dessert — Авторские бенто-торты · мкр. Спортивный, 24</title>
+  <meta name="description" content="Авторские бенто-торты и десерты MS Dessert. мкр. Спортивный, 24. Заказ онлайн." />
 
   <!-- Fonts with Cyrillic support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,9 +14,6 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle Snowfall Canvas (toggleable) -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
-
   <!-- Navigation -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -29,15 +26,10 @@
         <a href="#showcase-3d">3D-Витрина</a>
         <a href="#catalog">Меню</a>
         <a href="#customizer">Конструктор</a>
-        <a href="#contacts">Шымкент</a>
+        <a href="#contacts">Адрес</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="snow-toggle" title="Зимняя атмосфера" aria-label="Переключить снег">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M4.93 19.07L19.07 4.93" />
-          </svg>
-        </button>
         <button class="cart-btn" id="open-cart-btn" aria-label="Открыть корзину">
           <span>Корзина</span>
           <span class="cart-count" id="cart-count">0</span>
@@ -52,20 +44,20 @@
     <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-pill">
+          <div class="hero-address">
             <span class="dot"></span>
-            Шымкент · мкр. Спортивный, 24 · 10:00–23:00
+            мкр. Спортивный, 24 · Ежедневно 10:00–23:00
           </div>
           <h1 class="hero-title">
-            Маленькие торты,<br />
-            <em>большие эмоции</em>
+            Искусство<br />
+            <em>бенто-тортов</em>
           </h1>
           <p class="hero-subtitle">
-            Авторские бенто-торты с вашей надписью, нежные муссовые десерты и праздничная коллекция к Новому 2027 году. Готовим каждый день со свежих сливок и бельгийского шоколада.
+            Авторские мини-торты ручной работы с вашей надписью, бельгийским шоколадом и свежими ягодами. Готовим каждый день — от нежной классики до лимитированных коллекций.
           </p>
           <div class="hero-cta">
             <a href="#catalog" class="btn btn-primary">Выбрать десерт</a>
-            <a href="#showcase-3d" class="btn btn-ghost">Покрутить в 3D ↓</a>
+            <a href="#showcase-3d" class="btn btn-ghost">Смотреть в 3D ↓</a>
           </div>
           <div class="hero-meta">
             <div>
@@ -74,7 +66,7 @@
             </div>
             <div>
               <strong>от 2 часов</strong>
-              <span>Срочный заказ по городу</span>
+              <span>Срочный заказ</span>
             </div>
             <div>
               <strong>100%</strong>
@@ -84,14 +76,9 @@
         </div>
 
         <div class="hero-3d-wrap">
-          <div class="hero-3d-card">
-            <div class="hero-3d-badge">Крутите мышкой или скроллом ↻</div>
-            <canvas id="hero-cake-canvas"></canvas>
-            <div class="hero-3d-caption">
-              <span>Хит декабря</span>
-              <strong>Бенто «Зимняя вишня» · 4 800 ₸</strong>
-            </div>
-          </div>
+          <div class="stage-ambient"></div>
+          <canvas id="hero-cake-canvas"></canvas>
+          <div class="floating-hint">Потяните, чтобы покрутить ↻</div>
         </div>
       </div>
     </section>
@@ -100,9 +87,9 @@
     <section class="showcase-3d" id="showcase-3d">
       <div class="container">
         <div class="section-header">
-          <span class="eyebrow">Интерактивный 3D-шоурум</span>
-          <h2>Крутите вниз — рассматривайте детали</h2>
-          <p>Каждый бенто-торт собирается вручную: от нежного бисквита до кремовых бортиков и декора.</p>
+          <span class="eyebrow">3D-Коллекция</span>
+          <h2>Листайте и рассматривайте</h2>
+          <p>Прокручивайте страницу — торт плавно вращается в объёме, раскрывая текстуру крема, подтёки и декор.</p>
         </div>
 
         <div class="showcase-grid">
@@ -110,7 +97,7 @@
             <article class="step-card is-active" data-flavor="berry">
               <span class="step-num">01</span>
               <h3>Ваниль &amp; Спелая клубника</h3>
-              <p>Воздушный шифоновый бисквит, сливочный крем-чиз на маскарпоне и конфи из свежей клубники. Нежная классика для любого повода.</p>
+              <p>Воздушный шифоновый бисквит, сливочный крем-чиз на маскарпоне, ягодный гляссаж и конфи из свежей клубники.</p>
               <div class="step-tags">
                 <span>10 см · 450 г</span>
                 <span>4 500 ₸</span>
@@ -121,7 +108,7 @@
             <article class="step-card" data-flavor="choco">
               <span class="step-num">02</span>
               <h3>Шоколадный трюфель &amp; Карамель</h3>
-              <p>Насыщенный шоколадный бисквит, солёная сливочная карамель собственного варения и бархатный ганаш из тёмного шоколада.</p>
+              <p>Насыщенный шоколадный бисквит, солёная сливочная карамель, подтёки тёмного бельгийского ганаша и трюфели.</p>
               <div class="step-tags">
                 <span>10 см · 480 г</span>
                 <span>4 900 ₸</span>
@@ -132,7 +119,7 @@
             <article class="step-card" data-flavor="pistachio">
               <span class="step-num">03</span>
               <h3>Фисташка &amp; Малина</h3>
-              <p>Бисквит с натуральной фисташковой пастой, лёгкий фисташковый крем и яркая малиновая прослойка с лёгкой кислинкой.</p>
+              <p>Бисквит с натуральной фисташковой пастой, лёгкий фисташковый крем, дроблёный орех и яркая малиновая прослойка.</p>
               <div class="step-tags">
                 <span>10 см · 470 г</span>
                 <span>5 400 ₸</span>
@@ -142,8 +129,8 @@
 
             <article class="step-card" data-flavor="newyear">
               <span class="step-num">04</span>
-              <h3>Новогодний «Мандарин &amp; Пряности»</h3>
-              <p>Лимитированный вкус к 2027 году: пряный апельсиново-мандариновый бисквит, крем с бобами тонка и золотистый праздничный декор.</p>
+              <h3>Новогодний «Мандарин &amp; Золото»</h3>
+              <p>Лимитированный вкус к 2027 году: пряный цитрусовый бисквит, крем с бобами тонка, янтарный курд и сусальное золото.</p>
               <div class="step-tags">
                 <span>Limited 2027</span>
                 <span>5 500 ₸</span>
@@ -156,9 +143,9 @@
             <div class="sticky-stage">
               <div class="stage-glow" id="stage-glow"></div>
               <canvas id="scroll-cake-canvas"></canvas>
-              <div class="stage-hud">
-                <div class="hud-flavor" id="hud-flavor-name">Ваниль &amp; Клубника</div>
-                <div class="hud-hint">Скролл крутит торт · Можно потянуть курсором</div>
+              <div class="stage-caption">
+                <span class="hud-flavor" id="hud-flavor-name">Ваниль &amp; Спелая клубника</span>
+                <span class="hud-hint">Скролл крутит торт · Можно потянуть</span>
               </div>
             </div>
           </div>
@@ -172,7 +159,7 @@
         <div class="section-header">
           <span class="eyebrow">Витрина MS Dessert</span>
           <h2>Выберите свой десерт</h2>
-          <p>Все торты упакованы в эстетичный бокс с атласной лентой, свечкой и деревянной ложечкой.</p>
+          <p>Каждый торт упакован в эстетичный бокс с атласной лентой, свечкой и деревянной ложечкой.</p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Фильтр меню">
@@ -189,37 +176,33 @@
       </div>
     </section>
 
-    <!-- Custom Bento Preview / Builder -->
+    <!-- Realistic 3D Custom Bento Builder -->
     <section class="customizer" id="customizer">
       <div class="container customizer-grid">
-        <div class="customizer-preview">
-          <div class="bento-box-preview" id="bento-box-preview">
-            <div class="bento-cake-top" id="preview-cake-top">
-              <div class="piping-ring"></div>
-              <span class="preview-inscription" id="preview-inscription">С Новым 2027!</span>
-            </div>
-            <div class="preview-ribbon" id="preview-ribbon"></div>
-          </div>
+        <div class="customizer-3d-wrap">
+          <div class="stage-ambient"></div>
+          <canvas id="customizer-cake-canvas"></canvas>
+          <div class="floating-hint">Надпись наносится прямо на 3D-торт · Потяните, чтобы рассмотреть</div>
         </div>
 
         <div class="customizer-controls">
-          <span class="eyebrow">Персонализация</span>
+          <span class="eyebrow">3D-Конструктор</span>
           <h2>Ваша надпись на торте</h2>
-          <p>Добавьте короткую фразу, дату или шутку — наш кондитер аккуратно выведет её кремом.</p>
+          <p>Напишите короткую фразу, дату или пожелание — текст сразу появится кремом на объёмной модели торта.</p>
 
           <div class="form-group">
             <label for="inscription-input">Текст надписи (до 28 символов)</label>
-            <input type="text" id="inscription-input" maxlength="28" value="С Новым 2027!" placeholder="Например: Люблю тебя ❤️" />
+            <input type="text" id="inscription-input" maxlength="28" value="С Новым 2027!" placeholder="Например: Люблю тебя" />
           </div>
 
           <div class="form-group">
-            <label>Цвет крема и ленты</label>
+            <label>Начинка и цвет крема</label>
             <div class="swatch-row" id="color-swatches">
-              <button class="swatch is-active" data-cream="#fff7f0" data-text="#4b2e28" data-ribbon="#c86d51" style="background:#fff7f0" title="Сливочный"></button>
-              <button class="swatch" data-cream="#f7dce0" data-text="#5a2632" data-ribbon="#b84a62" style="background:#f7dce0" title="Пыльная роза"></button>
-              <button class="swatch" data-cream="#dcead8" data-text="#27422a" data-ribbon="#5d8662" style="background:#dcead8" title="Фисташка"></button>
-              <button class="swatch" data-cream="#3b2621" data-text="#f7e6cf" data-ribbon="#d4af37" style="background:#3b2621" title="Шоколад и золото"></button>
-              <button class="swatch" data-cream="#dce6f2" data-text="#1f3552" data-ribbon="#4b6f9c" style="background:#dce6f2" title="Зимнее небо"></button>
+              <button class="swatch is-active" data-cream="#f7efe6" data-piping="#f3d5da" data-text="#4b2e28" data-ribbon="#c56a4e" style="background:#f7efe6" title="Сливочный пломбир"></button>
+              <button class="swatch" data-cream="#f2d5da" data-piping="#fff0f3" data-text="#5a2632" data-ribbon="#b84a62" style="background:#f2d5da" title="Ягодный бархат"></button>
+              <button class="swatch" data-cream="#cfe0c5" data-piping="#eef5ea" data-text="#27422a" data-ribbon="#5d8662" style="background:#cfe0c5" title="Фисташка"></button>
+              <button class="swatch" data-cream="#3a241e" data-piping="#c68b59" data-text="#f4dec2" data-ribbon="#d4af37" style="background:#3a241e" title="Шоколад и золото"></button>
+              <button class="swatch" data-cream="#181615" data-piping="#d4af37" data-text="#f3dfb6" data-ribbon="#d4af37" style="background:#181615" title="Чёрный бархат и золото"></button>
             </div>
           </div>
 
@@ -230,18 +213,18 @@
       </div>
     </section>
 
-    <!-- Contacts & Shymkent Info -->
+    <!-- Contacts & Address -->
     <section class="contacts" id="contacts">
       <div class="container contacts-grid">
         <div class="contacts-info">
           <span class="eyebrow">Ждём вас в гости</span>
-          <h2>MS Dessert в Шымкенте</h2>
-          <p>Заглядывайте за свежими десертами и кофе или оформляйте доставку по городу прямо с сайта.</p>
+          <h2>Адрес и контакты</h2>
+          <p>Заглядывайте за свежими десертами и кофе или оформляйте доставку прямо с сайта.</p>
 
           <ul class="contact-list">
             <li>
               <span>Адрес</span>
-              <strong>г. Шымкент, Спортивный микрорайон, 24</strong>
+              <strong>Спортивный микрорайон, 24</strong>
             </li>
             <li>
               <span>Режим работы</span>
@@ -260,9 +243,9 @@
 
         <div class="contacts-card">
           <div class="beta-note">
-            <span class="beta-badge">BETA v0.1</span>
+            <span class="beta-badge">ONLINE ORDER</span>
             <h3>Быстрый заказ без звонков</h3>
-            <p>Соберите корзину на сайте, укажите надпись на торте и время доставки — заявка автоматически сформируется для отправки в WhatsApp кондитерской.</p>
+            <p>Соберите корзину, выберите вкус и надпись на 3D-торте — заявка автоматически сформируется для отправки в WhatsApp кондитерской.</p>
             <button class="btn btn-primary" id="footer-order-btn">Оформить заказ сейчас</button>
           </div>
         </div>
@@ -272,8 +255,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>© 2026 MS Dessert · Шымкент (Beta-версия сайта)</span>
-      <span>Сделано с любовью к десертам</span>
+      <span>© 2026 MS Dessert · мкр. Спортивный, 24</span>
+      <span>Авторские бенто-торты и десерты</span>
     </div>
   </footer>
 
@@ -321,8 +304,8 @@
           <div class="form-group">
             <label for="delivery-type">Получение</label>
             <select id="delivery-type">
-              <option value="Доставка по Шымкенту">Доставка по Шымкенту</option>
-              <option value="Самовывоз (мкр. Спортивный, 24)">Самовывоз (Спортивный, 24)</option>
+              <option value="Доставка курьером">Доставка курьером</option>
+              <option value="Самовывоз (мкр. Спортивный, 24)">Самовывоз (мкр. Спортивный, 24)</option>
             </select>
           </div>
           <div class="form-group">

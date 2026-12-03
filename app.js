@@ -1,14 +1,6 @@
 (function () {
   const WHATSAPP_PHONE = '77017772268';
 
-  const ICONS = {
-    cake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',
-    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
-    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
-    cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>'
-  };
-
   const PRODUCTS = [
     {
       id: 'bento-berry',
@@ -18,9 +10,10 @@
       price: 4500,
       tag: 'Хит продаж',
       desc: 'Воздушный ванильный бисквит, сливочный крем-чиз и домашнее клубничное конфи.',
-      bg: 'linear-gradient(135deg, #fff1eb 0%, #f9d9d5 100%)',
-      cakeColor: '#fff5ee',
-      icon: 'heart'
+      cream: 'radial-gradient(circle at 35% 30%, #fff8f0, #ead8c7)',
+      piping: '#f6d5dc',
+      glaze: 'radial-gradient(circle at 35% 30%, #d43752, #8f1027)',
+      berry: 'radial-gradient(circle at 30% 30%, #ff4f6a, #9e0b23)'
     },
     {
       id: 'bento-choco',
@@ -30,10 +23,10 @@
       price: 4900,
       tag: 'Бестселлер',
       desc: 'Шоколадный бисквит на бельгийском какао, солёная карамель и бархатный ганаш.',
-      bg: 'linear-gradient(135deg, #efe2d8 0%, #dcc5b5 100%)',
-      cakeColor: '#4e3026',
-      iconColor: '#f4e3d7',
-      icon: 'cake'
+      cream: 'radial-gradient(circle at 35% 30%, #5c372b, #2b1610)',
+      piping: '#b87b4b',
+      glaze: 'radial-gradient(circle at 35% 30%, #3a1f16, #140906)',
+      berry: 'radial-gradient(circle at 30% 30%, #4d2a1e, #1a0c08)'
     },
     {
       id: 'bento-pistachio',
@@ -43,21 +36,23 @@
       price: 5400,
       tag: 'Премиум',
       desc: 'Натуральная фисташковая паста, нежный крем и яркая малиновая начинка.',
-      bg: 'linear-gradient(135deg, #eaf3e4 0%, #d4e4ca 100%)',
-      cakeColor: '#cde0c2',
-      icon: 'sparkle'
+      cream: 'radial-gradient(circle at 35% 30%, #dbead0, #9db98c)',
+      piping: '#eff6eb',
+      glaze: 'radial-gradient(circle at 35% 30%, #db3c6d, #8c173d)',
+      berry: 'radial-gradient(circle at 30% 30%, #ff5286, #9b1542)'
     },
     {
       id: 'bento-newyear',
-      name: 'Бенто «Мандарин 2027»',
+      name: 'Бенто «Мандарин & Золото»',
       category: 'newyear',
-      meta: '480 г · Limited',
+      meta: '480 г · Limited 2027',
       price: 5500,
       tag: 'Новый год 2027',
-      desc: 'Пряный цитрусовый бисквит с мандариновым курдом, бобами тонка и золотым декором.',
-      bg: 'linear-gradient(135deg, #fff3df 0%, #f7d9aa 100%)',
-      cakeColor: '#fff6ea',
-      icon: 'sparkle'
+      desc: 'Пряный цитрусовый бисквит с мандариновым курдом, бобами тонка и сусальным золотом.',
+      cream: 'radial-gradient(circle at 35% 30%, #fff7ec, #e8d5bf)',
+      piping: '#f0be75',
+      glaze: 'radial-gradient(circle at 35% 30%, #f09030, #b5540c)',
+      berry: 'radial-gradient(circle at 30% 30%, #ffa84c, #b8530c)'
     },
     {
       id: 'set-ny-box',
@@ -67,9 +62,10 @@
       price: 7900,
       tag: 'Подарок',
       desc: 'Праздничный набор в коробке с открыткой: мини-торт и два нежных капкейка с шапочкой крем-чиз.',
-      bg: 'linear-gradient(135deg, #f8e5e5 0%, #ebd0d0 100%)',
-      cakeColor: '#f8d7dc',
-      icon: 'gift'
+      cream: 'radial-gradient(circle at 35% 30%, #fae4e8, #d9aeb6)',
+      piping: '#fff2f4',
+      glaze: 'radial-gradient(circle at 35% 30%, #c93b52, #7a1224)',
+      berry: 'radial-gradient(circle at 30% 30%, #f75973, #8f142a)'
     },
     {
       id: 'set-cupcakes',
@@ -79,9 +75,10 @@
       price: 6600,
       tag: 'Для компании',
       desc: 'Шоколад-карамель, красный бархат и ваниль-ягода в эстетичной подарочной коробке.',
-      bg: 'linear-gradient(135deg, #f5eee6 0%, #e7d9ca 100%)',
-      cakeColor: '#f6ebe0',
-      icon: 'cake'
+      cream: 'radial-gradient(circle at 35% 30%, #f5eadf, #cfbda9)',
+      piping: '#fff6ee',
+      glaze: 'radial-gradient(circle at 35% 30%, #9b5b34, #522911)',
+      berry: 'radial-gradient(circle at 30% 30%, #cf7a46, #5e2f14)'
     },
     {
       id: 'bento-redvelvet',
@@ -91,10 +88,10 @@
       price: 4800,
       tag: 'Классика',
       desc: 'Влажные бархатные коржи с лёгкой шоколадной ноткой и классическим сырным кремом.',
-      bg: 'linear-gradient(135deg, #fbe8ea 0%, #f2cfd5 100%)',
-      cakeColor: '#b93848',
-      iconColor: '#fff4f5',
-      icon: 'heart'
+      cream: 'radial-gradient(circle at 35% 30%, #cf4052, #7a1723)',
+      piping: '#fff5f6',
+      glaze: 'radial-gradient(circle at 35% 30%, #a81c2e, #590813)',
+      berry: 'radial-gradient(circle at 30% 30%, #e0364c, #6e0c18)'
     },
     {
       id: 'drink-raf',
@@ -103,10 +100,11 @@
       meta: '350 мл',
       price: 1650,
       tag: 'Кофейня',
-      desc: 'Сливочный раф с цедрой шымкентского апельсина, ванилью и щепоткой корицы.',
-      bg: 'linear-gradient(135deg, #f3e8dc 0%, #e5d0b8 100%)',
-      cakeColor: '#d9b58f',
-      icon: 'cup'
+      desc: 'Сливочный раф с цедрой свежего апельсина, мадагаскарской ванилью и щепоткой корицы.',
+      cream: 'radial-gradient(circle at 35% 30%, #e3c29c, #a6784e)',
+      piping: '#f6e4cf',
+      glaze: 'radial-gradient(circle at 35% 30%, #b57b4a, #693f1d)',
+      berry: 'radial-gradient(circle at 30% 30%, #d99b62, #75461f)'
     },
     {
       id: 'drink-matcha',
@@ -116,9 +114,10 @@
       price: 1850,
       tag: 'Кофейня',
       desc: 'Церемониальная японская матча с нежной взбитой миндальной пенкой.',
-      bg: 'linear-gradient(135deg, #e7f0e2 0%, #cfe0c6 100%)',
-      cakeColor: '#98bc88',
-      icon: 'cup'
+      cream: 'radial-gradient(circle at 35% 30%, #a8cc93, #60854c)',
+      piping: '#edf5e8',
+      glaze: 'radial-gradient(circle at 35% 30%, #7aa862, #3f612d)',
+      berry: 'radial-gradient(circle at 30% 30%, #99c77f, #4c7337)'
     }
   ];
 
@@ -242,10 +241,16 @@
       .map(
         (p) => `
       <article class="product-card" data-tilt>
-        <div class="product-art" style="background: ${p.bg}">
+        <div class="product-art">
           <span class="product-tag">${p.tag}</span>
-          <div class="mini-cake" style="background: ${p.cakeColor}">
-            <span class="mini-cake-icon" style="${p.iconColor ? `color: ${p.iconColor}` : ''}">${ICONS[p.icon] || ICONS.cake}</span>
+          <div class="patisserie-cake" style="background: ${p.cream}; --piping-color: ${p.piping}">
+            <div class="patisserie-glaze" style="background: ${p.glaze}"></div>
+            <div class="patisserie-garnish">
+              <span class="berry-dot" style="width:16px;height:16px;background:${p.berry};transform:translate(-5px,-4px)"></span>
+              <span class="berry-dot" style="width:13px;height:13px;background:${p.berry};transform:translate(8px,-2px)"></span>
+              <span class="berry-dot" style="width:14px;height:14px;background:${p.berry};transform:translate(-1px,8px)"></span>
+              <span class="gold-flake" style="transform:translate(10px,9px) rotate(32deg)"></span>
+            </div>
           </div>
         </div>
         <div class="product-meta">${p.meta}</div>
@@ -260,7 +265,6 @@
       )
       .join('');
 
-    // Add to cart listeners
     catalogGrid.querySelectorAll('.add-product-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const product = PRODUCTS.find((p) => p.id === btn.dataset.id);
@@ -268,14 +272,13 @@
       });
     });
 
-    // Subtle 3D tilt on desktop hover only
     if (window.matchMedia('(hover: hover)').matches) {
       catalogGrid.querySelectorAll('[data-tilt]').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width - 0.5;
           const y = (e.clientY - rect.top) / rect.height - 0.5;
-          card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+          card.style.transform = `perspective(700px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg) translateY(-4px)`;
         });
         card.addEventListener('mouseleave', () => {
           card.style.transform = '';
@@ -302,28 +305,44 @@
     });
   });
 
-  // Customizer logic
+  // Live 3D Customizer Logic
   const inscriptionInput = document.getElementById('inscription-input');
-  const previewInscription = document.getElementById('preview-inscription');
-  const previewCakeTop = document.getElementById('preview-cake-top');
-  const previewRibbon = document.getElementById('preview-ribbon');
   const swatches = Array.from(document.querySelectorAll('.swatch'));
-  let selectedSwatchTitle = 'Сливочный';
+  let activeSwatch = {
+    cream: '#f7efe6',
+    piping: '#f3d5da',
+    text: '#4b2e28',
+    ribbon: '#c56a4e',
+    title: 'Сливочный пломбир'
+  };
 
-  if (inscriptionInput && previewInscription) {
-    inscriptionInput.addEventListener('input', () => {
-      previewInscription.textContent = inscriptionInput.value.trim() || 'Ваш текст';
-    });
+  function sync3DCustomizer() {
+    if (!window.MSCakeCustomizer) return;
+    const text = (inscriptionInput?.value || 'С Новым 2027!').trim();
+    window.MSCakeCustomizer.setCustomPalette(
+      activeSwatch.cream,
+      activeSwatch.piping,
+      activeSwatch.ribbon
+    );
+    window.MSCakeCustomizer.setInscription(text, activeSwatch.cream, activeSwatch.text);
+  }
+
+  if (inscriptionInput) {
+    inscriptionInput.addEventListener('input', sync3DCustomizer);
   }
 
   swatches.forEach((sw) => {
     sw.addEventListener('click', () => {
       swatches.forEach((s) => s.classList.remove('is-active'));
       sw.classList.add('is-active');
-      if (previewCakeTop) previewCakeTop.style.background = sw.dataset.cream;
-      if (previewInscription) previewInscription.style.color = sw.dataset.text;
-      if (previewRibbon) previewRibbon.style.background = sw.dataset.ribbon;
-      selectedSwatchTitle = sw.title || 'Сливочный';
+      activeSwatch = {
+        cream: sw.dataset.cream,
+        piping: sw.dataset.piping,
+        text: sw.dataset.text,
+        ribbon: sw.dataset.ribbon,
+        title: sw.title || 'Сливочный'
+      };
+      sync3DCustomizer();
     });
   });
 
@@ -335,7 +354,7 @@
         id: 'bento-custom',
         name: 'Кастомный бенто-торт',
         price: 4800,
-        note: `Надпись: «${text}» (${selectedSwatchTitle})`
+        note: `Надпись: «${text}» (${activeSwatch.title})`
       });
     });
   }
@@ -408,7 +427,7 @@
           : '- Консультация по индивидуальному заказу';
 
       const message = [
-        'Здравствуйте, MS Dessert! Заказ с сайта (Beta):',
+        'Здравствуйте, MS Dessert! Заказ с сайта:',
         '',
         `Имя: ${name}`,
         `Телефон: ${phone}`,
@@ -427,58 +446,6 @@
       window.open(waUrl, '_blank', 'noopener,noreferrer');
       closeModal();
       showToast('Открываем WhatsApp с вашим заказом!');
-    });
-  }
-
-  // Gentle Snowfall Canvas
-  const snowCanvas = document.getElementById('snow-canvas');
-  const snowToggle = document.getElementById('snow-toggle');
-  let snowEnabled = true;
-
-  if (snowCanvas) {
-    const ctx = snowCanvas.getContext('2d');
-    let flakes = [];
-
-    function initSnow() {
-      snowCanvas.width = window.innerWidth;
-      snowCanvas.height = window.innerHeight;
-      const count = Math.min(55, Math.floor(window.innerWidth / 25));
-      flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * snowCanvas.width,
-        y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.4 + 1,
-        vy: Math.random() * 0.65 + 0.3,
-        vx: (Math.random() - 0.5) * 0.35
-      }));
-    }
-
-    function drawSnow() {
-      requestAnimationFrame(drawSnow);
-      if (!snowEnabled) return;
-      ctx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
-      ctx.beginPath();
-      for (const f of flakes) {
-        f.y += f.vy;
-        f.x += f.vx;
-        if (f.y > snowCanvas.height) {
-          f.y = -5;
-          f.x = Math.random() * snowCanvas.width;
-        }
-        ctx.moveTo(f.x, f.y);
-        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      }
-      ctx.fill();
-    }
-
-    initSnow();
-    drawSnow();
-    window.addEventListener('resize', initSnow);
-
-    snowToggle?.addEventListener('click', () => {
-      snowEnabled = !snowEnabled;
-      snowCanvas.classList.toggle('is-hidden', !snowEnabled);
-      showToast(snowEnabled ? 'Зимний снег включён ❄️' : 'Снег скрыт');
     });
   }
 
