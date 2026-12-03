@@ -1,6 +1,14 @@
 (function () {
   const WHATSAPP_PHONE = '77017772268';
 
+  const ICONS = {
+    cake: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg>',
+    sparkle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>',
+    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"/></svg>',
+    cup: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>'
+  };
+
   const PRODUCTS = [
     {
       id: 'bento-berry',
@@ -12,7 +20,7 @@
       desc: 'Воздушный ванильный бисквит, сливочный крем-чиз и домашнее клубничное конфи.',
       bg: 'linear-gradient(135deg, #fff1eb 0%, #f9d9d5 100%)',
       cakeColor: '#fff5ee',
-      emoji: '🍓'
+      icon: 'heart'
     },
     {
       id: 'bento-choco',
@@ -24,7 +32,8 @@
       desc: 'Шоколадный бисквит на бельгийском какао, солёная карамель и бархатный ганаш.',
       bg: 'linear-gradient(135deg, #efe2d8 0%, #dcc5b5 100%)',
       cakeColor: '#4e3026',
-      emoji: '🍫'
+      iconColor: '#f4e3d7',
+      icon: 'cake'
     },
     {
       id: 'bento-pistachio',
@@ -36,7 +45,7 @@
       desc: 'Натуральная фисташковая паста, нежный крем и яркая малиновая начинка.',
       bg: 'linear-gradient(135deg, #eaf3e4 0%, #d4e4ca 100%)',
       cakeColor: '#cde0c2',
-      emoji: '💚'
+      icon: 'sparkle'
     },
     {
       id: 'bento-newyear',
@@ -48,7 +57,7 @@
       desc: 'Пряный цитрусовый бисквит с мандариновым курдом, бобами тонка и золотым декором.',
       bg: 'linear-gradient(135deg, #fff3df 0%, #f7d9aa 100%)',
       cakeColor: '#fff6ea',
-      emoji: '🍊'
+      icon: 'sparkle'
     },
     {
       id: 'set-ny-box',
@@ -60,7 +69,7 @@
       desc: 'Праздничный набор в коробке с открыткой: мини-торт и два нежных капкейка с шапочкой крем-чиз.',
       bg: 'linear-gradient(135deg, #f8e5e5 0%, #ebd0d0 100%)',
       cakeColor: '#f8d7dc',
-      emoji: '🎁'
+      icon: 'gift'
     },
     {
       id: 'set-cupcakes',
@@ -72,7 +81,7 @@
       desc: 'Шоколад-карамель, красный бархат и ваниль-ягода в эстетичной подарочной коробке.',
       bg: 'linear-gradient(135deg, #f5eee6 0%, #e7d9ca 100%)',
       cakeColor: '#f6ebe0',
-      emoji: '🧁'
+      icon: 'cake'
     },
     {
       id: 'bento-redvelvet',
@@ -84,7 +93,8 @@
       desc: 'Влажные бархатные коржи с лёгкой шоколадной ноткой и классическим сырным кремом.',
       bg: 'linear-gradient(135deg, #fbe8ea 0%, #f2cfd5 100%)',
       cakeColor: '#b93848',
-      emoji: '🍒'
+      iconColor: '#fff4f5',
+      icon: 'heart'
     },
     {
       id: 'drink-raf',
@@ -96,7 +106,7 @@
       desc: 'Сливочный раф с цедрой шымкентского апельсина, ванилью и щепоткой корицы.',
       bg: 'linear-gradient(135deg, #f3e8dc 0%, #e5d0b8 100%)',
       cakeColor: '#d9b58f',
-      emoji: '☕'
+      icon: 'cup'
     },
     {
       id: 'drink-matcha',
@@ -108,7 +118,7 @@
       desc: 'Церемониальная японская матча с нежной взбитой миндальной пенкой.',
       bg: 'linear-gradient(135deg, #e7f0e2 0%, #cfe0c6 100%)',
       cakeColor: '#98bc88',
-      emoji: '🍵'
+      icon: 'cup'
     }
   ];
 
@@ -235,7 +245,7 @@
         <div class="product-art" style="background: ${p.bg}">
           <span class="product-tag">${p.tag}</span>
           <div class="mini-cake" style="background: ${p.cakeColor}">
-            <span class="mini-cake-emoji">${p.emoji}</span>
+            <span class="mini-cake-icon" style="${p.iconColor ? `color: ${p.iconColor}` : ''}">${ICONS[p.icon] || ICONS.cake}</span>
           </div>
         </div>
         <div class="product-meta">${p.meta}</div>
@@ -258,18 +268,20 @@
       });
     });
 
-    // Subtle 3D tilt on card hover
-    catalogGrid.querySelectorAll('[data-tilt]').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+    // Subtle 3D tilt on desktop hover only
+    if (window.matchMedia('(hover: hover)').matches) {
+      catalogGrid.querySelectorAll('[data-tilt]').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(700px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = '';
-      });
-    });
+    }
   }
 
   // Filter buttons

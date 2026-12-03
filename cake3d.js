@@ -283,6 +283,7 @@
       if (width === 0 || height === 0) return;
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
+      camera.position.z = width < 420 ? 5.45 : 4.9;
       camera.updateProjectionMatrix();
     }
 
