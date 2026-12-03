@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MS Dessert — Бенто-торты и десерты в Шымкенте (Beta)</title>
+  <meta name="description" content="Авторские бенто-торты, капкейки и десерты в Шымкенте. мкр. Спортивный, 24. Заказ онлайн." />
+
+  <!-- Fonts with Cyrillic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle Snowfall Canvas (toggleable) -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-name">MS Dessert</span>
+        <span class="beta-badge">BETA</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Основная навигация">
+        <a href="#showcase-3d">3D-Витрина</a>
+        <a href="#catalog">Меню</a>
+        <a href="#customizer">Конструктор</a>
+        <a href="#contacts">Шымкент</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="snow-toggle" title="Зимняя атмосфера" aria-label="Переключить снег">
+          ❄️
+        </button>
+        <button class="cart-btn" id="open-cart-btn" aria-label="Открыть корзину">
+          <span>Корзина</span>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="btn btn-primary btn-sm" id="quick-order-btn">Заказать</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="dot"></span>
+            Шымкент · мкр. Спортивный, 24 · 10:00–23:00
+          </div>
+          <h1 class="hero-title">
+            Маленькие торты,<br />
+            <em>большие эмоции</em>
+          </h1>
+          <p class="hero-subtitle">
+            Авторские бенто-торты с вашей надписью, нежные муссовые десерты и праздничная коллекция к Новому 2027 году. Готовим каждый день со свежих сливок и бельгийского шоколада.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary">Выбрать десерт</a>
+            <a href="#showcase-3d" class="btn btn-ghost">Покрутить в 3D ↓</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong>450–500 г</strong>
+              <span>Идеально для 1–3 человек</span>
+            </div>
+            <div>
+              <strong>от 2 часов</strong>
+              <span>Срочный заказ по городу</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>Натуральный крем-чиз</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-3d-wrap">
+          <div class="hero-3d-card">
+            <div class="hero-3d-badge">Крутите мышкой или скроллом ↻</div>
+            <canvas id="hero-cake-canvas"></canvas>
+            <div class="hero-3d-caption">
+              <span>Хит декабря</span>
+              <strong>Бенто «Зимняя вишня» · 4 800 ₸</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll-Driven 3D Bento Showcase -->
+    <section class="showcase-3d" id="showcase-3d">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Интерактивный 3D-шоурум</span>
+          <h2>Крутите вниз — рассматривайте детали</h2>
+          <p>Каждый бенто-торт собирается вручную: от нежного бисквита до кремовых бортиков и декора.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <div class="showcase-steps" id="showcase-steps">
+            <article class="step-card is-active" data-flavor="berry">
+              <span class="step-num">01</span>
+              <h3>Ваниль &amp; Спелая клубника</h3>
+              <p>Воздушный шифоновый бисквит, сливочный крем-чиз на маскарпоне и конфи из свежей клубники. Нежная классика для любого повода.</p>
+              <div class="step-tags">
+                <span>10 см · 450 г</span>
+                <span>4 500 ₸</span>
+              </div>
+              <button class="btn btn-outline btn-sm add-preset-btn" data-id="bento-berry">Добавить в заказ</button>
+            </article>
+
+            <article class="step-card" data-flavor="choco">
+              <span class="step-num">02</span>
+              <h3>Шоколадный трюфель &amp; Карамель</h3>
+              <p>Насыщенный шоколадный бисквит, солёная сливочная карамель собственного варения и бархатный ганаш из тёмного шоколада.</p>
+              <div class="step-tags">
+                <span>10 см · 480 г</span>
+                <span>4 900 ₸</span>
+              </div>
+              <button class="btn btn-outline btn-sm add-preset-btn" data-id="bento-choco">Добавить в заказ</button>
+            </article>
+
+            <article class="step-card" data-flavor="pistachio">
+              <span class="step-num">03</span>
+              <h3>Фисташка &amp; Малина</h3>
+              <p>Бисквит с натуральной фисташковой пастой, лёгкий фисташковый крем и яркая малиновая прослойка с лёгкой кислинкой.</p>
+              <div class="step-tags">
+                <span>10 см · 470 г</span>
+                <span>5 400 ₸</span>
+              </div>
+              <button class="btn btn-outline btn-sm add-preset-btn" data-id="bento-pistachio">Добавить в заказ</button>
+            </article>
+
+            <article class="step-card" data-flavor="newyear">
+              <span class="step-num">04</span>
+              <h3>Новогодний «Мандарин &amp; Пряности»</h3>
+              <p>Лимитированный вкус к 2027 году: пряный апельсиново-мандариновый бисквит, крем с бобами тонка и золотистый праздничный декор.</p>
+              <div class="step-tags">
+                <span>Limited 2027</span>
+                <span>5 500 ₸</span>
+              </div>
+              <button class="btn btn-outline btn-sm add-preset-btn" data-id="bento-newyear">Добавить в заказ</button>
+            </article>
+          </div>
+
+          <div class="showcase-sticky">
+            <div class="sticky-stage">
+              <div class="stage-glow" id="stage-glow"></div>
+              <canvas id="scroll-cake-canvas"></canvas>
+              <div class="stage-hud">
+                <div class="hud-flavor" id="hud-flavor-name">Ваниль &amp; Клубника</div>
+                <div class="hud-hint">Скролл крутит торт · Можно потянуть курсором</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog / Vitrine -->
+    <section class="catalog" id="catalog">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Витрина MS Dessert</span>
+          <h2>Выберите свой десерт</h2>
+          <p>Все торты упакованы в эстетичный бокс с атласной лентой, свечкой и деревянной ложечкой.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Фильтр меню">
+          <button class="filter-btn is-active" data-category="all">Все позиции</button>
+          <button class="filter-btn" data-category="bento">Бенто-торты</button>
+          <button class="filter-btn" data-category="newyear">Новогоднее 2027</button>
+          <button class="filter-btn" data-category="sets">Наборы и капкейки</button>
+          <button class="filter-btn" data-category="drinks">Кофе и матча</button>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid">
+          <!-- Rendered by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Custom Bento Preview / Builder -->
+    <section class="customizer" id="customizer">
+      <div class="container customizer-grid">
+        <div class="customizer-preview">
+          <div class="bento-box-preview" id="bento-box-preview">
+            <div class="bento-cake-top" id="preview-cake-top">
+              <div class="piping-ring"></div>
+              <span class="preview-inscription" id="preview-inscription">С Новым 2027!</span>
+            </div>
+            <div class="preview-ribbon" id="preview-ribbon"></div>
+          </div>
+        </div>
+
+        <div class="customizer-controls">
+          <span class="eyebrow">Персонализация</span>
+          <h2>Ваша надпись на торте</h2>
+          <p>Добавьте короткую фразу, дату или шутку — наш кондитер аккуратно выведет её кремом.</p>
+
+          <div class="form-group">
+            <label for="inscription-input">Текст надписи (до 28 символов)</label>
+            <input type="text" id="inscription-input" maxlength="28" value="С Новым 2027!" placeholder="Например: Люблю тебя ❤️" />
+          </div>
+
+          <div class="form-group">
+            <label>Цвет крема и ленты</label>
+            <div class="swatch-row" id="color-swatches">
+              <button class="swatch is-active" data-cream="#fff7f0" data-text="#4b2e28" data-ribbon="#c86d51" style="background:#fff7f0" title="Сливочный"></button>
+              <button class="swatch" data-cream="#f7dce0" data-text="#5a2632" data-ribbon="#b84a62" style="background:#f7dce0" title="Пыльная роза"></button>
+              <button class="swatch" data-cream="#dcead8" data-text="#27422a" data-ribbon="#5d8662" style="background:#dcead8" title="Фисташка"></button>
+              <button class="swatch" data-cream="#3b2621" data-text="#f7e6cf" data-ribbon="#d4af37" style="background:#3b2621" title="Шоколад и золото"></button>
+              <button class="swatch" data-cream="#dce6f2" data-text="#1f3552" data-ribbon="#4b6f9c" style="background:#dce6f2" title="Зимнее небо"></button>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" id="add-custom-bento">
+            Добавить кастомный бенто · 4 800 ₸
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts & Shymkent Info -->
+    <section class="contacts" id="contacts">
+      <div class="container contacts-grid">
+        <div class="contacts-info">
+          <span class="eyebrow">Ждём вас в гости</span>
+          <h2>MS Dessert в Шымкенте</h2>
+          <p>Заглядывайте за свежими десертами и кофе или оформляйте доставку по городу прямо с сайта.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span>Адрес</span>
+              <strong>г. Шымкент, Спортивный микрорайон, 24</strong>
+            </li>
+            <li>
+              <span>Режим работы</span>
+              <strong>Ежедневно, 10:00 – 23:00</strong>
+            </li>
+            <li>
+              <span>Телефон и WhatsApp</span>
+              <a href="tel:+77017772268">+7 (701) 777-22-68</a>
+            </li>
+            <li>
+              <span>Instagram</span>
+              <a href="https://www.instagram.com/msdessert_shymkent/" target="_blank" rel="noopener noreferrer">@msdessert_shymkent</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="contacts-card">
+          <div class="beta-note">
+            <span class="beta-badge">BETA v0.1</span>
+            <h3>Быстрый заказ без звонков</h3>
+            <p>Соберите корзину на сайте, укажите надпись на торте и время доставки — заявка автоматически сформируется для отправки в WhatsApp кондитерской.</p>
+            <button class="btn btn-primary" id="footer-order-btn">Оформить заказ сейчас</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 MS Dessert · Шымкент (Beta-версия сайта)</span>
+      <span>Сделано с любовью к десертам</span>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Корзина">
+    <div class="drawer-header">
+      <h3>Ваш заказ</h3>
+      <button class="close-btn" id="close-cart-btn" aria-label="Закрыть">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cart-items">
+      <!-- Rendered by app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Итого:</span>
+        <strong id="cart-total">0 ₸</strong>
+      </div>
+      <button class="btn btn-primary btn-full" id="proceed-checkout-btn">Перейти к оформлению</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h3 id="modal-title">Оформление заказа</h3>
+        <button class="close-btn" id="close-modal-btn" aria-label="Закрыть">&times;</button>
+      </div>
+
+      <form id="order-form" class="modal-body">
+        <div class="form-group">
+          <label for="customer-name">Ваше имя</label>
+          <input type="text" id="customer-name" required placeholder="Например, Айгерим" />
+        </div>
+
+        <div class="form-group">
+          <label for="customer-phone">Телефон (WhatsApp)</label>
+          <input type="tel" id="customer-phone" required placeholder="+7 (701) 000-00-00" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="delivery-type">Получение</label>
+            <select id="delivery-type">
+              <option value="Доставка по Шымкенту">Доставка по Шымкенту</option>
+              <option value="Самовывоз (мкр. Спортивный, 24)">Самовывоз (Спортивный, 24)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="delivery-date">Дата и время</label>
+            <input type="text" id="delivery-date" placeholder="Сегодня к 19:00" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="order-comment">Адрес доставки или комментарий</label>
+          <textarea id="order-comment" rows="2" placeholder="Улица, квартира или пожелание к декору..."></textarea>
+        </div>
+
+        <div class="order-summary-box" id="order-summary-box"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">
+          Отправить заказ в WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="cake3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
